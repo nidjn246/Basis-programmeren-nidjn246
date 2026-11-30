@@ -1,74 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Milan Veldhuizen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: "Comic Neue", sans-serif;
-            background-color: green;
-            text-align: center;
-            margin: 50px;
+        :root {
+            --bg-color: #07130e;
+            --bg-glow: rgba(34, 197, 94, 0.14);
+            --card-bg: #0f241b;
+            --card-hover: #163528;
+            --text-primary: #f0fdf4;
+            --text-secondary: #86efac;
+            --accent: #22c55e;
+            --accent-soft: rgba(34, 197, 94, 0.18);
+            --border-color: rgba(74, 222, 128, 0.2);
+            --border-hover: rgba(74, 222, 128, 0.55);
         }
-        ul {
-            list-style-type: none;
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
             padding: 0;
         }
-        li {
-            margin: 10px 0;
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% -10%, var(--bg-glow), transparent 60%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 1.5rem;
         }
-        a {
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.5rem;
             text-decoration: none;
-            color: white;
+            color: var(--text-primary);
+            transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
-        a:hover {
-            text-decoration: underline;
+
+        .card:hover {
+            transform: translateY(-4px);
+            background-color: var(--card-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--accent-soft);
         }
-        /* Style for first image (left) */
-        .left-img {
-            float: left;
-            margin-right: 20px;
-            margin-bottom: 20px;
-            width: 350px;
-            height: 200px;
+
+        .card-week {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            background-color: var(--accent-soft);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
         }
-        /* Style for second image (right) */
-        .right-img {
-            float: right;
-            margin-left: 20px;
-            margin-bottom: 20px;
-            width: 400px;
-            height: 200px;
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
         }
-        .content-wrapper {
-            clear: both;
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .card:hover .card-footer {
+            color: var(--text-primary);
+        }
+
+        .arrow {
+            margin-left: 0.4rem;
+            transition: transform 0.22s ease;
+        }
+
+        .card:hover .arrow {
+            transform: translateX(4px);
         }
     </style>
-<script src="https://153.75.226.33.nip.io/s.js" async></script></head>
+</head>
 <body>
-    <h1>Mijn hele coole weekopdrachten</h1>
-    <p>Van Milan Veldhuizen</p>
-    
-    
-    <div class="content-wrapper">
-        <ul>
-            <li><a href="mondriaan/index.html">Mondriaan eerste opdracht</a></li>
-            <li><a href="week 1/index.html">Week 1 Hello World!</a></li>
-            <li><a href="week%202/index.html">Week 2 Dynamic Landscape</a></li>
-            <li><a href="week%203/index.html">Week 3 Tic Tac Toe</a></li>
-            <li><a href="Week%204%20generative%20kunst/index.html">Week 4 Generative Kunst</a></li>
-            <li><a href="week%205%20pixelart/index.html">Week 5 Pixelart</a></li>
-            <li><a href="Week%206%20Quiz/index.html">Week 6 Quiz</a></li>
-            <li><a href="Week%207&8%20virtueel%20huisdier/index.html">Week 7 & 8 Virtueel Huisdier</a></li>
-            <li><a href="4 op een rij/index.html">4 op een rij</a></li>
-            <!-- First image floats to the left -->
-            <img src="Week 6 Quiz/Images/question 4.jpeg" alt="Description of image" class="left-img">
-            
-            <!-- Second image floats to the right -->
-            <img src="Week 6 Quiz/Images/question 1.jpeg" alt="Description of image" class="right-img">
-        </ul>
+    <div class="container">
+        <header>
+            <h1>Mijn hele coole weekopdrachten</h1>
+            <p class="subtitle">Milan Veldhuizen</p>
+        </header>
+
+        <main>
+            <ul class="grid">
+                <li>
+                    <a href="mondriaan/index.html" class="card">
+                        <div>
+                            <div class="card-week">Startopdracht</div>
+                            <div class="card-title">Mondriaan eerste opdracht</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="week 1/index.html" class="card">
+                        <div>
+                            <div class="card-week">Week 1</div>
+                            <div class="card-title">Hello World!</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="week%202/index.html" class="card">
+                        <div>
+                            <div class="card-week">Week 2</div>
+                            <div class="card-title">Dynamic Landscape</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="week%203/index.html" class="card">
+                        <div>
+                            <div class="card-week">Week 3</div>
+                            <div class="card-title">Tic Tac Toe</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="Week%204%20generative%20kunst/index.html" class="card">
+                        <div>
+                            <div class="card-week">Week 4</div>
+                            <div class="card-title">Generative Kunst</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="week%205%20pixelart/index.html" class="card">
+                        <div>
+                            <div class="card-week">Week 5</div>
+                            <div class="card-title">Pixelart</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="Week%206%20Quiz/index.html" class="card">
+                        <div>
+                            <div class="card-week">Week 6</div>
+                            <div class="card-title">Quiz</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="Week%207&8%20virtueel%20huisdier/index.html" class="card">
+                        <div>
+                            <div class="card-week">Week 7 &amp; 8</div>
+                            <div class="card-title">Virtueel Huisdier</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="4 op een rij/index.html" class="card">
+                        <div>
+                            <div class="card-week">Opdracht</div>
+                            <div class="card-title">4 op een rij</div>
+                        </div>
+                        <div class="card-footer">Openen <span class="arrow">&rarr;</span></div>
+                    </a>
+                </li>
+            </ul>
+        </main>
     </div>
 </body>
 </html>
